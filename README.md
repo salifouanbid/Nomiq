@@ -1,163 +1,76 @@
-# Surnom — Générateur de surnoms personnalisés
+# surnom
 
-Petit programme Python qui génère des surnoms originaux à partir de deux prénoms et d'un thème choisi (amour, amitié, fraternité, famille, admiration, complicité, encouragement, humour…). Chaque proposition est notée sur 100 selon des critères linguistiques (longueur, équilibre voyelles/consonnes, prononciation, structure des syllabes…). Le surnom préféré et une proposition personnelle peuvent être enregistrés dans une base SQLite locale.
+Générateur de surnoms en ligne de commande. À partir de deux prénoms et d'un thème, le programme propose une liste de surnoms notés selon des critères linguistiques (longueur, équilibre voyelles/consonnes, prononciation, structure des syllabes). Les résultats peuvent être enregistrés dans une base de données SQLite locale.
 
----
+## Installation
 
-## ✨ Fonctionnalités
+Le projet utilise uniquement la bibliothèque standard Python (Python 3.8+). Aucun module externe n'est requis.
 
-- Génération de 100 combinaisons par exécution
-- 8 thèmes prédéfinis avec reconnaissance de synonymes
-- Notation qualité de chaque surnom (sur 100)
-- Choix d'un surnom préféré parmi les propositions
-- Possibilité d'ajouter une proposition personnelle
-- Historique des enregistrements dans `surnoms.db` (SQLite)
-- Normalisation des accents et de la casse
-
----
-
-## 📦 Installation
-
-### Prérequis
-
-- Python 3.8+
-- Aucun module externe requis (uniquement la bibliothèque standard)
-
-### Cloner le dépôt
-
-```powershell
-git clone https://github.com/ton-utilisateur/surnom.git
+```bash
+git clone https://github.com/utilisateur/surnom.git
 cd surnom
-```
-
-> Remplace `ton-utilisateur` par ton nom d'utilisateur GitHub ou GitLab.
-
-### Environnement virtuel (recommandé)
-
-```powershell
 python -m venv venv
-.\venv\Scripts\Activate.ps1
+# Linux/macOS
+source venv/bin/activate
+# Windows
+.\venv\Scripts\activate
 ```
 
----
+## Utilisation
 
-## 🚀 Utilisation
-
-Lance le programme :
-
-```powershell
+```bash
 python surnom.py
 ```
 
-### Exemple d'utilisation
+Le programme demande successivement :
 
-```text
-====================================
-       NICKNAME GENERATOR AI
-====================================
+1. le premier prénom
+2. le deuxième prénom
+3. un thème (amour, amitié, fraternité, famille, admiration, complicité, encouragement, humour, ou neutre par défaut)
 
-Entrez le premier prénom : Laureen
-Entrez le deuxième prénom : Elora
+Il affiche ensuite les 5 meilleures propositions avec une note sur 100, puis propose d'enregistrer un surnom préféré et une proposition personnelle dans `surnoms.db`.
 
-Quel est votre thème ? (amour, amitié, fraternité, famille,
-admiration, complicité, encouragement, humour...) : amitié
+## Thèmes reconnus
 
-====================================
-       MEILLEURS SURNOMS
-====================================
-
-1. elbestie | Qualité linguistique : 78/100
-2. bestielora | Qualité linguistique : 72/100
-3. laurebest | Qualité linguistique : 70/100
-4. elorabest | Qualité linguistique : 68/100
-5. bestelaure | Qualité linguistique : 65/100
-
-Entrez le numéro de votre surnom préféré (Entrée pour ignorer) : 1
-
-Proposez un surnom que vous trouvez plus adapté (Entrée pour ignorer) : bestfriend
-
-====================================
-Merci pour votre contribution !
-====================================
-```
-
-Les données sont automatiquement enregistrées dans `surnoms.db` (table `surnoms`).
-
----
-
-## 🗂️ Structure du projet
-
-```
-surnom/
-├── surnom.py        # Logique de génération et interface CLI
-├── database.py      # Gestion de la base SQLite (création, insertion, lecture)
-├── surnoms.db       # Base de données locale (générée automatiquement, ignorée par Git)
-├── .gitignore       # Fichiers exclus du dépôt
-└── README.md        # Ce fichier
-```
-
----
-
-## 🗄️ Base de données
-
-Le module `database.py` crée automatiquement la table `surnoms` à la première exécution :
-
-| Colonne | Type | Description |
-|---------|------|-------------|
-| `id` | INTEGER PRIMARY KEY | Identifiant unique |
-| `prenom1` | TEXT | Premier prénom saisi |
-| `prenom2` | TEXT | Deuxième prénom saisi |
-| `theme` | TEXT | Thème choisi |
-| `propositions` | TEXT | Liste JSON des 5 surnoms proposés |
-| `surnom_prefere` | TEXT | Surnom choisi par l'utilisateur |
-| `surnom_utilisateur` | TEXT | Proposition personnelle de l'utilisateur |
-| `methode` | TEXT | Méthode de génération |
-| `date_creation` | TEXT | Horodatage de l'enregistrement |
-
-Le fichier `surnoms.db` est exclu du versioning via `.gitignore`.
-
----
-
-## 🧠 Thèmes disponibles
-
-| Thème | Synonymes reconnus |
-|-------|-------------------|
+| Thème | Synonymes acceptés |
+|-------|--------------------|
 | amour | love, romance, romantique |
 | amitié | ami, amis, amical |
 | fraternité | frere, soeur |
-| famille | (aucun) |
+| famille | — |
 | admiration | respect |
 | complicité | complice |
 | encouragement | motivation |
-| humour | (aucun) |
+| humour | — |
 | neutre | fallback par défaut |
 
----
+## Structure du projet
 
-## 📄 Licence
-
-Ce projet est sous licence [MIT](LICENSE). Ajoute un fichier `LICENSE` à la racine si tu souhaites appliquer une licence spécifique.
-
----
-
-## 👤 Auteur
-
-Projet développé par **surnom**.
-
----
-
-## 🔗 Liens
-
-- Dépôt distant : [GitHub / GitLab] (à renseigner après création du dépôt distant)
-
----
-
-## 🛠️ Développement
-
-```powershell
-# Vérifier la syntaxe sans exécuter
-python -m py_compile surnom.py database.py
-
-# Consulter l'historique des enregistrements (optionnel)
-python -c "from database import afficher_surnoms; afficher_surnoms()"
 ```
+surnom/
+├── surnom.py    # génération de surnoms, notation, interface CLI
+├── database.py  # création et gestion de la base SQLite (surnoms.db)
+├── surnoms.db   # base de données locale (générée automatiquement, exclue du dépôt)
+├── .gitignore
+└── README.md
+```
+
+## Base de données
+
+La table `surnoms` contient les colonnes suivantes :
+
+- `id` INTEGER PRIMARY KEY
+- `prenom1` TEXT
+- `prenom2` TEXT
+- `theme` TEXT
+- `propositions` TEXT (JSON)
+- `surnom_prefere` TEXT
+- `surnom_utilisateur` TEXT
+- `methode` TEXT
+- `date_creation` TEXT
+
+Le fichier `surnoms.db` est créé automatiquement à la première exécution et exclu du versioning via `.gitignore`.
+
+## Licence
+
+MIT.
