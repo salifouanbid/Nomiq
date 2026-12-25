@@ -95,5 +95,18 @@ def afficher_surnoms():
             print(ligne)
 
 
+
+# 4. Lister les enregistrements (retourne une liste de dicts pour Flask)
+def lister_surnoms():
+
+    with sqlite3.connect("surnoms.db") as connexion:
+
+        connexion.row_factory = sqlite3.Row
+
+        curseur = connexion.cursor()
+
+        curseur.execute("SELECT * FROM surnoms ORDER BY date_creation DESC")
+
+        return [dict(ligne) for ligne in curseur.fetchall()]
 # 4. Initialisation automatique
 initialiser_base()

@@ -1,0 +1,29 @@
+NOMIQ — PACK DE REFONTE UI/UX
+
+1. Fais une copie de sauvegarde de ton projet actuel.
+2. Décompresse ce ZIP directement dans le dossier racine de ton projet Flask.
+3. Accepte le remplacement des fichiers lorsqu'il est demandé.
+
+Fichiers inclus :
+- templates/base.html
+- templates/index.html
+- templates/resultat.html
+- templates/historique.html
+- static/style.css
+- static/app.js
+
+Le ZIP conserve l'arborescence attendue par Flask. Il ne contient volontairement
+ni app.py, ni database.py, ni surnom.py, ni ta base SQLite : le moteur et les
+données existants restent donc inchangés.
+
+Démarrage (si Flask est déjà installé dans ton environnement) :
+  python app.py
+
+Puis ouvre : http://127.0.0.1:5000
+
+Notes :
+- Aucun emoji n'est utilisé dans l'interface. Les pictogrammes sont des SVG.
+- Les polices DM Sans et Manrope sont chargées depuis Google Fonts ; des polices
+  système prennent le relais si la connexion Internet est indisponible.
+- La copie utilise l'API Clipboard du navigateur, avec un fallback classique.
+- La recherche de l'historique est côté navigateur et ne modifie pas SQLite.
