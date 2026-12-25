@@ -42,9 +42,9 @@ def get_current_user():
 # ---------------------------------------------------------------------------
 @app.route("/", methods=["GET"])
 def index():
-    if "user_id" in session:
-        return redirect(url_for("tableau_de_bord"))
-    return render_template("index.html")
+    """Page d'accueil publique, accessible avec ou sans session."""
+    user = get_current_user() if "user_id" in session else None
+    return render_template("index.html", user=user)
 
 
 # ---------------------------------------------------------------------------

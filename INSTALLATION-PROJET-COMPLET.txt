@@ -1,0 +1,13 @@
+NOMIQ — PROJET COMPLET AVEC ACCUEIL PUBLIC
+
+Ce dossier contient le projet Flask complet fourni, avec la nouvelle page d'accueil publique.
+
+Installation locale :
+1. Extrayez le dossier Nomiq.
+2. Ouvrez un terminal dans ce dossier.
+3. Installez les dépendances listées dans requirements.txt si ce fichier est présent.
+4. Lancez l'application avec la commande habituelle de votre projet (par exemple : python app.py).
+5. Ouvrez l'adresse locale indiquée par Flask.
+
+La page / est publique. Les pages de compte et les espaces privés conservent leur logique d'authentification d'origine.
+Faites une sauvegarde de votre dossier actuel avant de remplacer votre projet.
