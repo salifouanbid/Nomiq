@@ -1,1 +1,24 @@
-{% extends "base.html" %} {% block title %}Nomiq � Les pr�noms se rencontrent{% endblock %} {% block content %} <section class="home-page reveal">   <div class="hero-copy reveal">     <span class="eyebrow"><span class="eyebrow-line"></span> LE PETIT D�TAIL QUI VOUS RELIE</span>     <h1>Deux pr�noms.<br>Une histoire <span class="gradient-text">� nommer.</span></h1>     <p>Associez vos pr�noms, choisissez votre univers et laissez Nomiq imaginer un surnom rien qu'� vous.</p>     <div class="hero-proof"><span class="proof-dot"></span> Simple, instantan� et toujours personnel</div>     <div class="hero-orbit orbit-a" aria-hidden="true"></div><div class="hero-orbit orbit-b" aria-hidden="true"></div>   </div>    {% if session.user_id %}     <a href="{{ url_for('tableau_de_bord') }}" class="btn btn-generate"><span>Cr�er un surnom</span><span aria-hidden="true">?</span></a>   {% else %}     <a href="{{ url_for('register') }}" class="btn btn-generate"><span>Cr�er mon compte gratuit</span><span aria-hidden="true">?</span></a>     <a href="{{ url_for('login') }}" class="btn btn-secondary">D�j� un compte ? Se connecter</a>   {% endif %} </section> {% endblock %}
+{% extends "base.html" %}
+{% block title %}Nomiq — Des prénoms, une signature{% endblock %}
+{% block content %}
+<section class="landing-page">
+  <div class="landing-copy">
+    <span class="eyebrow"><span class="eyebrow-mark"></span> LE GÉNÉRATEUR DE DUOS</span>
+    <h1>Deux prénoms.<br>Une <span class="accent-text">signature.</span></h1>
+    <p class="landing-lead">Les meilleures connexions méritent un nom à part. Assemblez deux prénoms et découvrez des surnoms qui vous ressemblent.</p>
+    <div class="landing-actions">
+      {% if session.user_id %}<a class="button button-primary" href="{{ url_for('tableau_de_bord') }}">Créer mon surnom <span class="button-arrow">→</span></a>
+      {% else %}<a class="button button-primary" href="{{ url_for('register') }}">Commencer gratuitement <span class="button-arrow">→</span></a><a class="text-link" href="{{ url_for('login') }}">J'ai déjà un compte</a>{% endif %}
+    </div>
+    <div class="landing-footnote"><span class="tiny-check">✓</span> Simple, personnel et instantané</div>
+  </div>
+  <div class="landing-art" aria-label="Illustration abstraite de deux prénoms qui se rencontrent">
+    <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+    <div class="art-card art-card-left"><span class="art-label">PRÉNOM 01</span><strong>Alice</strong><i class="art-line"></i></div>
+    <div class="art-card art-card-right"><span class="art-label">PRÉNOM 02</span><strong>Marc</strong><i class="art-line"></i></div>
+    <div class="art-center"><span class="art-plus">+</span><strong>Alimarc</strong><span>UNE NOUVELLE SIGNATURE</span></div>
+    <span class="art-spark spark-one"></span><span class="art-spark spark-two"></span><span class="art-spark spark-three"></span>
+  </div>
+</section>
+<section class="value-strip"><div><span class="value-number">01</span><strong>Choisissez deux prénoms</strong><p>Un duo, deux univers.</p></div><div><span class="value-number">02</span><strong>Sélectionnez une ambiance</strong><p>Amour, amitié, humour et plus.</p></div><div><span class="value-number">03</span><strong>Trouvez votre signature</strong><p>Gardez votre proposition préférée.</p></div></section>
+{% endblock %}
