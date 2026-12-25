@@ -14,7 +14,17 @@ from database import (
 )
 
 app = Flask(__name__)
-app.secret_key = os.environ.get("SECRET_KEY", "cle-de-developpement-a-changer")
+app.secret_key = os.environ.get("SECRET_KEY") or (
+    "cle-locale-nomiq-a-remplacer" if os.environ.get("FLASK_ENV") != "production"
+    else None
+)
+if not app.secret_key:
+    raise RuntimeError("La variable SECRET_KEY doit être définie en production.")
+app.config.update(
+    SESSION_COOKIE_HTTPONLY=True,
+    SESSION_COOKIE_SAMESITE="Lax",
+    SESSION_COOKIE_SECURE=os.environ.get("FLASK_ENV") == "production",
+)
 
 # ---------------------------------------------------------------------------
 # AUTHENTIFICATION
@@ -209,6 +219,7 @@ def login():
             flash("Email ou mot de passe incorrect.", "error")
             return render_template("login.html")
 
+        session.clear()
         session["user_id"] = utilisateur["id"]
         session["user_nom"] = utilisateur["nom"]
         session["user_genre"] = utilisateur["genre"]

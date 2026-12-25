@@ -1,76 +1,43 @@
-# surnom
+# Nomiq
 
-Générateur de surnoms en ligne de commande. À partir de deux prénoms et d'un thème, le programme propose une liste de surnoms notés selon des critères linguistiques (longueur, équilibre voyelles/consonnes, prononciation, structure des syllabes). Les résultats peuvent être enregistrés dans une base de données SQLite locale.
-
-## Installation
-
-Le projet utilise uniquement la bibliothèque standard Python (Python 3.8+). Aucun module externe n'est requis.
-
-```bash
-git clone https://github.com/utilisateur/surnom.git
-cd surnom
-python -m venv venv
-# Linux/macOS
-source venv/bin/activate
-# Windows
-.\venv\Scripts\activate
-```
-
-## Utilisation
-
-```bash
-python surnom.py
-```
-
-Le programme demande successivement :
-
-1. le premier prénom
-2. le deuxième prénom
-3. un thème (amour, amitié, fraternité, famille, admiration, complicité, encouragement, humour, ou neutre par défaut)
-
-Il affiche ensuite les 5 meilleures propositions avec une note sur 100, puis propose d'enregistrer un surnom préféré et une proposition personnelle dans `surnoms.db`.
-
-## Thèmes reconnus
-
-| Thème | Synonymes acceptés |
-|-------|--------------------|
-| amour | love, romance, romantique |
-| amitié | ami, amis, amical |
-| fraternité | frere, soeur |
-| famille | — |
-| admiration | respect |
-| complicité | complice |
-| encouragement | motivation |
-| humour | — |
-| neutre | fallback par défaut |
-
-## Structure du projet
-
-```
-surnom/
-├── surnom.py    # génération de surnoms, notation, interface CLI
-├── database.py  # création et gestion de la base SQLite (surnoms.db)
-├── surnoms.db   # base de données locale (générée automatiquement, exclue du dépôt)
-├── .gitignore
-└── README.md
-```
+Application Flask de génération de surnoms à partir de deux prénoms.
 
 ## Base de données
 
-La table `surnoms` contient les colonnes suivantes :
+- En local, sans `DATABASE_URL`, Nomiq utilise `surnoms.db` (SQLite).
+- Avec `DATABASE_URL`, Nomiq utilise PostgreSQL, notamment Neon. Les tables sont créées automatiquement au démarrage.
+- Les comptes et historiques créés sur PostgreSQL sont conservés indépendamment des redéploiements de l'application.
+- Les historiques sont filtrés par `user_id` dans l'espace utilisateur.
 
-- `id` INTEGER PRIMARY KEY
-- `prenom1` TEXT
-- `prenom2` TEXT
-- `theme` TEXT
-- `propositions` TEXT (JSON)
-- `surnom_prefere` TEXT
-- `surnom_utilisateur` TEXT
-- `methode` TEXT
-- `date_creation` TEXT
+## Installation locale
 
-Le fichier `surnoms.db` est créé automatiquement à la première exécution et exclu du versioning via `.gitignore`.
+```powershell
+py -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+ copy .env.example .env
+```
 
-## Licence
+Dans `.env`, renseigner `DATABASE_URL` avec la chaîne de connexion Neon (ne pas la publier) et définir `SECRET_KEY` avec une longue valeur aléatoire. Pour utiliser SQLite localement, laisser `DATABASE_URL` vide.
 
-MIT.
+Lancer :
+
+```powershell
+python app.py
+```
+
+Puis ouvrir http://127.0.0.1:5000.
+
+## Déploiement Render
+
+- Build command : `pip install -r requirements.txt`
+- Start command : `gunicorn app:app`
+- Variables d'environnement : `DATABASE_URL` (URL Neon complète), `SECRET_KEY` (valeur aléatoire longue), `FLASK_ENV=production`.
+
+## Sécurité
+
+Ne jamais partager `DATABASE_URL` ou `SECRET_KEY`, ne pas les inscrire dans le code et ne pas committer `.env`. Si le mot de passe Neon a été exposé, le réinitialiser depuis Neon.
+
+## Important sur les données de test
+
+La base PostgreSQL est initialisée avec des tables vides. Aucun compte ni historique SQLite n'est importé automatiquement. Le fichier SQLite local est conservé uniquement pour le développement et la sauvegarde.

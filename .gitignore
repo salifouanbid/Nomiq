@@ -1,32 +1,14 @@
-# Environnement virtuel Python
 venv/
-.env
 .venv/
-
-# Cache Python
 __pycache__/
 *.py[cod]
-*$py.class
-
-# Base de données SQLite (générée localement)
+.env
 *.db
 *.sqlite
 *.sqlite3
-
-# Fichiers système
+instance/
+*.log
 .DS_Store
 Thumbs.db
-
-# IDE
 .vscode/
 .idea/
-*.swp
-*.swo
-
-# Logs
-*.log
-
-# Flask / instance
-instance/
-.env
-*.env

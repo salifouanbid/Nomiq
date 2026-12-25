@@ -1,0 +1,25 @@
+NOMIQ — CONNEXION POSTGRESQL / NEON
+
+1. Installe Python puis ouvre un terminal dans le dossier du projet.
+2. Crée et active un environnement :
+   py -m venv .venv
+   .venv\Scripts\Activate.ps1
+3. Installe les dépendances :
+   pip install -r requirements.txt
+4. Copie .env.example vers .env.
+5. Dans .env, remplace DATABASE_URL par la chaîne PostgreSQL de Neon.
+   Garde sslmode=require et ne partage jamais cette URL.
+6. Remplace SECRET_KEY par une longue valeur aléatoire privée.
+7. Lance : python app.py
+
+Au premier démarrage, Nomiq crée automatiquement les tables utilisateurs et surnoms
+dans la base Neon sélectionnée. La base sera vide : le compte de test SQLite et ses
+anciens historiques ne sont pas migrés. Le fichier surnoms.db reste disponible
+localement comme sauvegarde et pour le mode SQLite si DATABASE_URL est vide.
+
+DEPLOIEMENT RENDER
+Build command : pip install -r requirements.txt
+Start command : gunicorn app:app
+Variables : DATABASE_URL, SECRET_KEY, FLASK_ENV=production
+
+ATTENTION : ne mets jamais le vrai fichier .env dans GitHub.

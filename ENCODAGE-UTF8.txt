@@ -1,0 +1,4 @@
+Tous les fichiers texte du projet sont enregistrés en UTF-8.
+Les templates HTML déclarent <meta charset="UTF-8">.
+Ouvrez et modifiez les fichiers avec un éditeur configuré en UTF-8.
+Extrayez l'archive avec un outil récent (Explorateur Windows, 7-Zip ou WinRAR).
