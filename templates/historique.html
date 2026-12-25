@@ -2,7 +2,7 @@
 {% block title %}Votre historique — Nomiq{% endblock %}
 {% block content %}
 <section class="history-page reveal">
-  <div class="history-heading"><div><span class="eyebrow"><span class="eyebrow-line"></span> VOS CRÉATIONS</span><h1>Le carnet des <span class="gradient-text">duos.</span></h1><p>Retrouvez ici les surnoms que vous avez pris le temps de garder.</p></div><a href="{{ url_for('index') }}" class="btn btn-generate compact"><span>Nouvelle création</span><span aria-hidden="true">+</span></a></div>
+  <div class="history-heading"><div><span class="user-badge">?? {{ user.nom }} ({{ user.genre|capitalize }})</span><div><span class="eyebrow"><span class="eyebrow-line"></span> VOS CRÉATIONS</span><h1>Le carnet des <span class="gradient-text">duos.</span></h1><p>Retrouvez ici les surnoms que vous avez pris le temps de garder.</p></div><a href="{{ url_for('tableau_de_bord') }}" class="btn btn-generate compact"><span>Nouvelle création</span><span aria-hidden="true">+</span></a></div>
   {% if enregistrements %}
   <div class="history-toolbar"><div class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input type="search" id="history-search" placeholder="Rechercher un prénom, un surnom…" aria-label="Rechercher dans l'historique"></div><span class="history-total">{{ enregistrements|length }} création{% if enregistrements|length > 1 %}s{% endif %}</span></div>
   <div class="history-list" id="history-list">
@@ -19,7 +19,7 @@
   </div>
   <p class="no-search-results" id="no-search-results" hidden>Aucune création ne correspond à votre recherche.</p>
   {% else %}
-  <div class="empty-state"><span class="empty-orbit" aria-hidden="true"><span></span></span><h2>Votre carnet est encore vierge.</h2><p>Vos prochaines idées préférées apparaîtront ici.</p><a href="{{ url_for('index') }}" class="btn btn-generate"><span>Créer mon premier duo</span><span aria-hidden="true">→</span></a></div>
+  <div class="empty-state"><span class="empty-orbit" aria-hidden="true"><span></span></span><h2>Votre carnet est encore vierge.</h2><p>Vos prochaines idées préférées apparaîtront ici.</p><a href="{{ url_for('tableau_de_bord') }}" class="btn btn-generate"><span>Créer mon premier duo</span><span aria-hidden="true">→</span></a></div>
   {% endif %}
 </section>
 
@@ -47,3 +47,4 @@
     });
 </script>
 {% endblock %}
+

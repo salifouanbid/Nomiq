@@ -2,8 +2,8 @@
 {% block title %}Vos surnoms — Nomiq{% endblock %}
 {% block content %}
 <section class="results-page reveal">
-  <a class="back-link" href="{{ url_for('index') }}"><span aria-hidden="true">←</span> Modifier les prénoms</a>
-  <div class="results-intro"><span class="eyebrow"><span class="eyebrow-line"></span> VOTRE DUO A SON NOM</span><h1>{{ prenom1 }} <span class="ampersand">&</span> {{ prenom2 }}</h1><p>Voici les idées imaginées pour votre duo. Choisissez celle qui vous ressemble le plus.</p><span class="result-theme">Ambiance : {{ theme|capitalize }}</span></div>
+  <a class="back-link" href="{{ url_for('tableau_de_bord') }}"><span aria-hidden="true">←</span> Modifier les prénoms</a>
+  <div class="results-intro"><span class="user-badge">Connect� en tant que {{ user.nom }} ({{ user.genre|capitalize }})</span><span class="eyebrow"><span class="eyebrow-line"></span> VOTRE DUO A SON NOM</span><h1>{{ prenom1 }} <span class="ampersand">&</span> {{ prenom2 }}</h1><p>Voici les idées imaginées pour votre duo. Choisissez celle qui vous ressemble le plus.</p><span class="result-theme">Ambiance : {{ theme|capitalize }}</span></div>
   <form action="{{ url_for('enregistrer') }}" method="POST" class="record-form" id="record-form">
     <input type="hidden" name="prenom1" value="{{ prenom1 }}"><input type="hidden" name="prenom2" value="{{ prenom2 }}"><input type="hidden" name="theme" value="{{ theme }}">
     <input type="hidden" name="propositions" value='{{ resultats | map(attribute=0) | list | tojson }}'>
@@ -22,3 +22,5 @@
   </form>
 </section>
 {% endblock %}
+
+

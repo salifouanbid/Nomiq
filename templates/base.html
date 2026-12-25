@@ -21,8 +21,15 @@
       <span>nomiq<span class="brand-period">.</span></span>
     </a>
     <nav class="nav-links" aria-label="Navigation principale">
-      <a href="{{ url_for('index') }}" class="{% if request.endpoint == 'index' %}active{% endif %}"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10Z"/></svg></span>Accueil</a>
-      <a href="{{ url_for('historique') }}" class="{% if request.endpoint == 'historique' %}active{% endif %}"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8m0-5v5h5m4-1v5l3 2"/></svg></span>Historique</a>
+      {% if session.user_id %}
+        <a href="{{ url_for('tableau_de_bord') }}">Tableau de bord</a>
+        <a href="{{ url_for('historique') }}">Historique</a>
+        <span class="nav-user">{{ session.user_nom }} ({{ session.user_genre }})</span>
+        <a href="{{ url_for('logout') }}" class="btn btn-secondary">Déconnexion</a>
+      {% else %}
+        <a href="{{ url_for('login') }}">Connexion</a>
+        <a href="{{ url_for('register') }}" class="btn btn-generate compact">Créer un compte</a>
+      {% endif %}
     </nav>
   </header>
 
@@ -42,3 +49,4 @@
   {% block scripts %}{% endblock %}
 </body>
 </html>
+

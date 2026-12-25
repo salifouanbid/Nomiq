@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Créer un compte — Nomiq{% endblock %}
+{% block content %}
+<section class="auth-page reveal">
+  <div class="auth-card">
+    <div class="auth-header">
+      <span class="eyebrow"><span class="eyebrow-line"></span> REJOIGNEZ NOMIQ</span>
+      <h1>Créer votre compte</h1>
+      <p>Votre nom, email et genre nous aident à personnaliser vos suggestions de surnoms.</p>
+    </div>
+    <form method="POST" class="auth-form">
+      <div class="form-group">
+        <label for="nom">Votre nom</label>
+        <div class="input-wrap"><span class="input-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5L12 1z"/></svg></span><input type="text" id="nom" name="nom" required placeholder="Ex. : Sophie" maxlength="100" autocomplete="name"></div>
+      </div>
+      <div class="form-group">
+        <label for="email">Email</label>
+        <div class="input-wrap"><span class="input-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2zm0 0v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2H6c-1.1 0-2 .9-2 2v6c0 1.1.9 2 2 2zm0 0h16v12H4z"/></svg></span><input type="email" id="email" name="email" required placeholder="vous@email.com" autocomplete="email"></div>
+      </div>
+      <div class="form-group">
+        <label for="genre">Genre</label>
+        <select id="genre" name="genre" required>
+          <option value="">Sélectionnez votre genre</option>
+          <option value="femme">Femme</option>
+          <option value="homme">Homme</option>
+          <option value="non_binaire">Non-binaire</option>
+          <option value="autre">Autre</option>
+          <option value="prefere_pas_dire">Préfère ne pas dire</option>
+        </select>
+        <p class="form-note">Cette information permet d'affiner les prédictions de surnoms.</p>
+      </div>
+      <div class="form-group">
+        <label for="mot_de_passe">Mot de passe</label>
+        <div class="input-wrap"><span class="input-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/></svg></span><input type="password" id="mot_de_passe" name="mot_de_passe" required autocomplete="new-password"></div>
+      </div>
+      <div class="form-group">
+        <label for="confirmation">Confirmer le mot de passe</label>
+        <div class="input-wrap"><span class="input-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/></svg></span><input type="password" id="confirmation" name="confirmation" required autocomplete="new-password"></div>
+      </div>
+      <button type="submit" class="btn btn-generate"><span>Créer mon compte</span><span aria-hidden="true">?</span></button>
+    </form>
+    <p class="auth-footer">Déjà un compte ? <a href="{{ url_for('login') }}">Connectez-vous</a></p>
+  </div>
+</section>
+{% endblock %}
